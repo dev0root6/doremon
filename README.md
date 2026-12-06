@@ -1,26 +1,106 @@
-# Doremon — trace any claim to its source
+# Doremon
 
-Paste a claim. Doremon finds every page that repeated it, traces it back to the earliest verified source, and flags where the wording was **rounded**, **changed** or **misquoted** — or says **no original source found**.
+**Paste any claim. Trace it to the source.**
 
-Built for the *Reality Check* buildathon (NoClue × TinyFish, Bangalore).
+Doremon finds every page that repeated a claim, follows it back to the earliest verified original, and shows each step with the exact wording. It flags where the claim was **rounded**, **changed** or **misquoted**, or says **no original source found**.
 
-## Pipeline
+Built in one hour at the *Reality Check* buildathon in Bangalore (NoClue × TinyFish).
 
-1. **Split** — Google ADK agent (Gemini) breaks the claim into checkable statements (keeps original language).
-2. **Ledger** — TinyFish Search (web + news) + TinyFish Fetch read every candidate page.
-3. **Trace** — earliest verified page = origin. Optional TinyFish **TinyResearch** deep trace (`--research`).
-4. **Verify** — plain Python: quote verbatim on page, enough claim overlap, dated. **Wayback Machine** confirms the wording in archived snapshots, dates undated pages, recovers dead links.
-5. **Verdict** — rules for numbers/identical wording; ADK hop judge + verdict agent for the rest. OpenRouter fallback if Gemini fails.
-6. **Show** — streaming timeline web UI.
+---
 
-## Run
+## Example
 
-```bash
-uv venv .venv && uv pip install -p .venv -r requirements.txt
-cp .env.example .env   # fill in keys
-.venv/bin/python server.py          # http://127.0.0.1:8000
-.venv/bin/python pipeline.py "your claim" [--research]   # CLI
+Claim: `they brought us whole binders full of women`
+
+| Date | Source | Flag | Wording |
+|---|---|---|---|
+| 2012-10-17 | npr.org | **origin** | "And they brought us whole binders full of women." (matches the Wayback snapshot of 2012-10-18) |
+| 2012-10-17 | theatlantic.com | matches | "…and they brought us whole binders full of women." |
+| 2012-10-18 | whyy.org | **changed** | "And **I** brought us whole binders full of – of women." (pronoun changed from "they" to "I") |
+| 2017-04-12 | npr.org | matches | "And they brought us whole binders full of women." |
+
+**Verdict: matches.** The claim uses the original 2012 debate wording; one outlet changed who did the action.
+
+---
+
+## How it works
+
+```
+claim ─▶ 1 Split ─▶ 2 Ledger ─▶ 3 Trace ─▶ 4 Verify ─▶ 5 Verdict ─▶ 6 Show
+         ADK agent   TinySearch   earliest     verbatim +   rules +      streaming
+                     TinyFetch    verified     Wayback      ADK judges   timeline UI
+                                  (+TinyResearch)  Machine
 ```
 
-Demo link: `http://127.0.0.1:8000/?claim=they%20brought%20us%20whole%20binders%20full%20of%20women`
-Cached runs in `cache/` replay instantly.
+| Step | What happens | Tech |
+|---|---|---|
+| **1 Split** | Breaks the claim into at most 2 checkable statements. Keeps the original language and copies names and quotes exactly (tested in Tamil). | Google ADK `LlmAgent` with a typed output schema |
+| **2 Ledger** | Searches web and news for the raw claim and the agent's query, then reads up to 10 pages in one batch. | TinyFish **TinySearch** and **TinyFetch** (official SDK) |
+| **3 Trace** | The earliest verified page is treated as the origin. Optional deep trace runs TinyResearch in the background and puts every source it returns through the same checks. | TinyFish **TinyResearch** (opt-in, paid) |
+| **4 Verify** | Plain Python: the quote must appear word for word on the page, enough of the claim's words must be present (stops matches on a name alone), and the page must have a date. The **Wayback Machine** then confirms the quote in archived snapshots, dates undated pages by their first capture, and recovers dead links. | `rapidfuzz`, Wayback CDX and Availability APIs |
+| **5 Verdict** | Rules handle identical wording and number drift (47.3% → 47% is *rounded*). Everything else goes to an ADK hop judge (one batched call) and a verdict agent. | Google ADK (Gemini), **OpenRouter fallback** |
+| **6 Show** | A web UI streams each step live: verdict card, original quote, and a timeline of every repeat with its flag, reason, source and Wayback link. | FastAPI and server-sent events, plain HTML/CSS/JS |
+
+### Reliability
+- **LLM fallback chain:** Gemini through ADK, then OpenRouter (`gemini-3.5-flash-lite`, then two free models), then rule-based answers.
+- **Rate limits:** each claim needs only 3 Gemini calls; Wayback lookups are throttled and fall back to the Availability API; TinyFetch timeouts are retried.
+- **Caching:** every run is cached in `cache/` and replays instantly for demos.
+
+---
+
+## Run it
+
+```bash
+git clone https://github.com/dev0root6/doremon && cd doremon
+uv venv .venv && uv pip install -p .venv -r requirements.txt   # or: python -m venv .venv && pip install -r requirements.txt
+cp .env.example .env    # add TINYFISH_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY
+```
+
+**Web UI**
+```bash
+.venv/bin/python server.py
+# open http://127.0.0.1:8000
+# demo link: http://127.0.0.1:8000/?claim=they%20brought%20us%20whole%20binders%20full%20of%20women
+```
+
+**CLI**
+```bash
+.venv/bin/python pipeline.py "We swallow eight spiders a year in our sleep"
+.venv/bin/python pipeline.py "your claim" --research    # adds TinyResearch deep trace (paid)
+```
+
+### Environment
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `TINYFISH_API_KEY` | yes | TinySearch, TinyFetch, TinyResearch |
+| `GEMINI_API_KEY` | yes | Google ADK agents |
+| `OPENROUTER_API_KEY` | recommended | LLM fallback |
+| `GEMINI_MODEL` | no | default `gemini-2.5-flash` |
+| `OPENROUTER_MODEL` | no | default `google/gemini-3.5-flash-lite` |
+| `TINYFISH_RESEARCH=1` | no | turn on deep trace by default |
+| `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` | no | trace model calls in Langfuse |
+
+---
+
+## Project layout
+
+```
+server.py      FastAPI: serves the UI, streams pipeline events (SSE)
+pipeline.py    the six steps, Wayback pass, caching
+agents.py      Google ADK agents + OpenRouter fallback
+llm.py         pipeline-facing LLM steps with heuristic fallbacks
+tf_client.py   TinyFish SDK: search, fetch (with retry), research
+wayback.py     Wayback Machine first-capture lookup
+verify.py      quote matching, word coverage, dates, number drift
+static/        web UI
+cache/         cached runs for instant demo replay
+```
+
+## Limitations and next steps
+- Breaking news can take time to reach the search index, so same-day quotes may return "no original source found". Next: start from a pasted article link.
+- Full mode (TinySet + TinyResearch) is built in but wasn't run during the event.
+- The Gemini free tier allows 15 requests per minute; the OpenRouter fallback covers bursts.
+
+## Credits
+Built at the Reality Check buildathon by **NoClue × TinyFish**. Powered by [TinyFish](https://tinyfish.ai), Google ADK and Gemini, and the Internet Archive's Wayback Machine.
