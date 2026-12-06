@@ -4,10 +4,13 @@ from datetime import datetime, timezone
 
 import httpx
 
+from tracing import observe
+
 CDX = "https://web.archive.org/cdx/search/cdx"
 UA = {"User-Agent": "doremon-claim-tracer/0.1"}
 
 
+@observe(name="wayback.first_capture", as_type="tool")
 def first_capture(url: str, retries: int = 2) -> dict | None:
     """Earliest capture via the CDX API; when the archive throttles CDX (connection refused / 429),
     fall back to the Availability API (snapshot closest to 2000 = earliest capture)."""

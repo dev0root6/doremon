@@ -5,7 +5,7 @@ from tracing import observe
 LABELS = {"matches", "rounded", "changed", "misquoted"}
 
 
-@observe(name="split")
+@observe(name="split", as_type="agent")
 def split_claim(claim: str) -> list[dict]:
     d = run_json(splitter, claim)
     try:
@@ -17,7 +17,7 @@ def split_claim(claim: str) -> list[dict]:
     return [{"text": claim, "query": claim}]
 
 
-@observe(name="judge_hops")
+@observe(name="judge_hops", as_type="agent")
 def judge_hops(original: str, versions: list[str]) -> list[dict]:
     """One ADK call labels every version against the original."""
     fallback = {"label": "changed", "why": "low wording overlap (heuristic)"}
@@ -30,7 +30,7 @@ def judge_hops(original: str, versions: list[str]) -> list[dict]:
     return [by_id.get(i, fallback) for i in range(len(versions))]
 
 
-@observe(name="verdict")
+@observe(name="verdict", as_type="agent")
 def final_verdict(claim: str, origin: dict | None, chain: list[dict]) -> dict:
     if not origin:
         return {"verdict": "no original source found",

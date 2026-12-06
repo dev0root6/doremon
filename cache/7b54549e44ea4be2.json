@@ -1,0 +1,216 @@
+[
+ {
+  "stage": "split",
+  "status": "running"
+ },
+ {
+  "stage": "split",
+  "status": "done",
+  "statements": [
+   {
+    "text": "Humans only use 10% of their brain",
+    "query": "humans only use 10 percent of their brain"
+   }
+  ]
+ },
+ {
+  "stage": "ledger",
+  "status": "running",
+  "statement": 0,
+  "query": "humans only use 10 percent of their brain"
+ },
+ {
+  "stage": "ledger",
+  "status": "done",
+  "statement": 0,
+  "found": 10
+ },
+ {
+  "stage": "verify",
+  "status": "running",
+  "statement": 0,
+  "detail": "Wayback Machine: checking archived copies"
+ },
+ {
+  "stage": "verify",
+  "status": "done",
+  "statement": 0,
+  "kept": 8,
+  "dropped": [
+   {
+    "url": "https://medium.com/apollo-medical-myths-debunked/do-we-really-use-only-10-of-our-brains-ad9a59fba0ec",
+    "reason": "dead link: bot_blocked",
+    "via": "tinysearch"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=veDVmjqwCTc",
+    "reason": "no publication date (not in Wayback either)",
+    "via": "tinysearch"
+   }
+  ],
+  "wayback": {
+   "checked": 10,
+   "archived": 5,
+   "recovered": 0,
+   "backdated": 0
+  }
+ },
+ {
+  "stage": "trace",
+  "status": "done",
+  "statement": 0,
+  "origin": {
+   "url": "https://www.scientificamerican.com/article/do-people-only-use-10-percent-of-their-brains/",
+   "publisher": "scientificamerican.com",
+   "title": "Do People Only Use 10 Percent of Their Brains?",
+   "date": "2008-02-07",
+   "date_source": "page",
+   "quote": "Adding to that mystery is the contention that humans \"only\" employ 10 percent of their brain.",
+   "match": 62.2,
+   "via": "tinysearch",
+   "archived": {
+    "date": "2014-06-16",
+    "url": "https://web.archive.org/web/20140616024209/http://www.scientificamerican.com:80/article/do-people-only-use-10-percent-of-their-brains/"
+   }
+  }
+ },
+ {
+  "stage": "verdict",
+  "status": "done",
+  "statement": 0,
+  "text": "Humans only use 10% of their brain",
+  "chain": [
+   {
+    "url": "https://www.scientificamerican.com/article/do-people-only-use-10-percent-of-their-brains/",
+    "publisher": "scientificamerican.com",
+    "title": "Do People Only Use 10 Percent of Their Brains?",
+    "date": "2008-02-07",
+    "date_source": "page",
+    "quote": "Adding to that mystery is the contention that humans \"only\" employ 10 percent of their brain.",
+    "match": 62.2,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2014-06-16",
+     "url": "https://web.archive.org/web/20140616024209/http://www.scientificamerican.com:80/article/do-people-only-use-10-percent-of-their-brains/"
+    },
+    "label": "origin",
+    "why": "earliest verified source",
+    "by": "rule",
+    "claim_label": "matches"
+   },
+   {
+    "url": "https://theconversation.com/mondays-medical-myth-we-only-use-10-of-our-brain-1613",
+    "publisher": "theconversation.com",
+    "title": "Monday’s medical myth: we only use 10% of our brain",
+    "date": "2011-06-12",
+    "date_source": "page",
+    "quote": "The thought that most of us only use 10% of our brain is appealing because it means we have a whole lot of untapped potential waiting to be harnessed.",
+    "match": 76.4,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2013-05-11",
+     "url": "https://web.archive.org/web/20130511081938/http://theconversation.com/mondays-medical-myth-we-only-use-10-of-our-brain-1613"
+    },
+    "label": "changed",
+    "why": "It expands significantly on the original premise by adding details about untapped potential.",
+    "by": "gemini-adk"
+   },
+   {
+    "url": "https://theconversation.com/its-a-myth-that-we-only-use-10-of-our-brains-heres-why-29256",
+    "publisher": "theconversation.com",
+    "title": "It’s a myth that we only use 10% of our brains – here’s why",
+    "date": "2014-07-17",
+    "date_source": "page",
+    "quote": "In Lucy, the soon-to-be-released thriller about a woman forced to work as a drug mule for the Taiwanese mob, Professor Norman lectures, “It is estimated most human beings only use 10% of their brain’s capacity.",
+    "match": 81.1,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2014-07-19",
+     "url": "https://web.archive.org/web/20140719021727/http://theconversation.com:80/its-a-myth-that-we-only-use-10-of-our-brains-heres-why-29256"
+    },
+    "label": "changed",
+    "why": "It attributes a newly worded direct quote to a movie professor instead of matching the original wording.",
+    "by": "gemini-adk"
+   },
+   {
+    "url": "https://qz.com/237116/we-only-use-10-of-our-brains-thats-100-wrong",
+    "publisher": "qz.com",
+    "title": "We only use 10% of our brains? That’s 100% wrong",
+    "date": "2014-07-19",
+    "date_source": "page",
+    "quote": "In Lucy, the soon-to-be-released thriller about a woman forced to work as a drug mule for the Taiwanese mob, Professor Norman [Morgan Freeman] lectures, “It is estimated most human beings only use 10% of their brain’s capacity.",
+    "match": 81.1,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2014-07-19",
+     "url": "https://web.archive.org/web/20140719162936/http://qz.com/237116/we-only-use-10-of-our-brains-thats-100-wrong/"
+    },
+    "label": "changed",
+    "why": "It introduces a direct quote not found in the original, along with movie commentary.",
+    "by": "gemini-adk"
+   },
+   {
+    "url": "https://theconversation.com/do-we-really-only-use-10-of-our-brain-30045",
+    "publisher": "theconversation.com",
+    "title": "Do we really only use 10% of our brain?",
+    "date": "2014-08-01",
+    "date_source": "page",
+    "quote": "If we did really only use 10% of our brain it wouldn’t make sense to have such a large amount of energy powering an idle 90%.",
+    "match": 75.2,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2014-08-04",
+     "url": "https://web.archive.org/web/20140804114336/http://theconversation.com:80/do-we-really-only-use-10-of-our-brain-30045"
+    },
+    "label": "changed",
+    "why": "It changes the scope to discuss energy consumption of an idle 90 percent.",
+    "by": "gemini-adk"
+   },
+   {
+    "url": "https://www.thelabworldgroup.com/blog/we-only-use-10-our-brain/?srsltid=AY6E960fIhW1q5VUacxt-t0R4v-SF0fWWmm9nOTc8xRizld_uxFe1TTO",
+    "publisher": "www.thelabworldgroup.com",
+    "title": "We only use 10% of our brain?",
+    "date": "2014-08-11",
+    "date_source": "page",
+    "quote": "In the new movie, Lucy, starring Scarlett Johansson and Morgan Freeman, it has been noted that humans only use 10% of our brains.",
+    "match": 82.4,
+    "via": "tinysearch",
+    "label": "changed",
+    "why": "It alters the phrasing by claiming it has been noted in a specific movie and shifts the pronoun.",
+    "by": "gemini-adk"
+   },
+   {
+    "url": "https://gigazine.net/gsc_news/en/20230808-humans-use-only-10-percent-brains/",
+    "publisher": "gigazine.net",
+    "title": "Is it true that humans only use 10% of their brains?",
+    "date": "2023-08-08",
+    "date_source": "page",
+    "quote": "The discourse that ``normal humans use only 10% of their brains'' has been used for a long time, and some people believe that humans can release the power of the hidden brain in case of emergency.",
+    "match": 95.3,
+    "via": "tinysearch",
+    "label": "changed",
+    "why": "It significantly rephrases the contention and adds emergency brain power concepts.",
+    "by": "gemini-adk"
+   },
+   {
+    "url": "https://en.namu.wiki/w/%EC%9D%B8%EA%B0%84%EC%9D%98%20%EB%87%8C%EB%8A%94%2010%25%EB%A7%8C%20%EC%82%AC%EC%9A%A9%EB%90%9C%EB%8B%A4",
+    "publisher": "en.namu.wiki",
+    "title": "The human brain only uses 10%",
+    "date": "2026-11-05",
+    "date_source": "page",
+    "quote": "* JoJo's Bizarre Adventure (Japan) - Stone Mask Vampire : This is a setting in which not only humans but all living creatures do not use 100% of their brain's potential, so if you stimulate the brain using a stone mask , that potential is released.",
+    "match": 88.0,
+    "via": "tinysearch",
+    "label": "changed",
+    "why": "10 became 100",
+    "by": "rule"
+   }
+  ],
+  "verdict": "matches",
+  "summary": "The earliest source directly references the longstanding myth that humans only employ 10 percent of their brain. The claim matches this premise exactly as it circulated through popular culture and media over time.",
+  "_provider": "gemini-adk"
+ },
+ {
+  "stage": "done"
+ }
+]

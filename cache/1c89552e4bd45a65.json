@@ -1,0 +1,232 @@
+[
+ {
+  "stage": "split",
+  "status": "running"
+ },
+ {
+  "stage": "split",
+  "status": "done",
+  "statements": [
+   {
+    "text": "We swallow eight spiders a year in our sleep",
+    "query": "swallow eight spiders a year in our sleep"
+   }
+  ]
+ },
+ {
+  "stage": "ledger",
+  "status": "running",
+  "statement": 0,
+  "query": "swallow eight spiders a year in our sleep"
+ },
+ {
+  "stage": "ledger",
+  "status": "done",
+  "statement": 0,
+  "found": 10
+ },
+ {
+  "stage": "verify",
+  "status": "running",
+  "statement": 0,
+  "detail": "Wayback Machine: checking archived copies"
+ },
+ {
+  "stage": "verify",
+  "status": "done",
+  "statement": 0,
+  "kept": 9,
+  "dropped": [
+   {
+    "url": "https://britannica.com/story/do-we-really-swallow-spiders-in-our-sleep?:~:text=The%20belief%20that%20we%20swallow_now%20accept%20it%20as%20fact.",
+    "reason": "dead link: bot_blocked",
+    "via": "tinysearch"
+   }
+  ],
+  "wayback": {
+   "checked": 10,
+   "archived": 5,
+   "recovered": 2,
+   "backdated": 2
+  }
+ },
+ {
+  "stage": "trace",
+  "status": "done",
+  "statement": 0,
+  "origin": {
+   "url": "https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-they-sleep1/",
+   "publisher": "scientificamerican.com",
+   "title": "Do People Really Swallow 8 Spiders a Year While They Sleep?",
+   "date": "2014-04-15",
+   "date_source": "page",
+   "quote": "Luckily for all of us, the “fact” that people swallow eight spiders in their sleep yearly isn’t true.",
+   "match": 79.6,
+   "via": "tinysearch",
+   "archived": {
+    "date": "2014-06-14",
+    "url": "https://web.archive.org/web/20140614050227/http://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-they-sleep1/"
+   }
+  }
+ },
+ {
+  "stage": "verdict",
+  "status": "done",
+  "statement": 0,
+  "text": "We swallow eight spiders a year in our sleep",
+  "chain": [
+   {
+    "url": "https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-they-sleep1/",
+    "publisher": "scientificamerican.com",
+    "title": "Do People Really Swallow 8 Spiders a Year While They Sleep?",
+    "date": "2014-04-15",
+    "date_source": "page",
+    "quote": "Luckily for all of us, the “fact” that people swallow eight spiders in their sleep yearly isn’t true.",
+    "match": 79.6,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2014-06-14",
+     "url": "https://web.archive.org/web/20140614050227/http://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-they-sleep1/"
+    },
+    "label": "origin",
+    "why": "earliest verified source",
+    "by": "rule",
+    "claim_label": "changed"
+   },
+   {
+    "url": "https://animals.howstuffworks.com/arachnids/do-we-swallow-spiders-in-sleep.htm/printable",
+    "publisher": "animals.howstuffworks.com",
+    "title": "Do we really swallow spiders in our sleep?",
+    "date": "2015-05-07",
+    "date_source": "wayback",
+    "quote": "Browse the article Do we really swallow spiders in our sleep?",
+    "match": 74.8,
+    "via": "wayback",
+    "archived": {
+     "date": "2015-05-07",
+     "url": "https://web.archive.org/web/20150507095714/http://animals.howstuffworks.com:80/arachnids/do-we-swallow-spiders-in-sleep.htm/printable"
+    },
+    "label": "changed",
+    "why": "It introduces a completely different question about the article.",
+    "by": "gemini-adk"
+   },
+   {
+    "url": "https://www.scrippsnews.com/science-and-tech/animals-and-insects/do-sleeping-humans-swallow-8-spiders-a-year",
+    "publisher": "scrippsnews.com",
+    "title": "Do Sleeping Humans Really Swallow 8 Spiders A Year?",
+    "date": "2017-11-13",
+    "date_source": "page",
+    "quote": "You might've heard the urban legend that sleeping people swallow about eight spiders a year.",
+    "match": 70.8,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2024-05-27",
+     "url": "https://web.archive.org/web/20240527035255/https://www.scrippsnews.com/science-and-tech/animals-and-insects/do-sleeping-humans-swallow-8-spiders-a-year"
+    },
+    "label": "rounded",
+    "why": "It softens the specific claim into an urban legend about swallowing about eight spiders.",
+    "by": "gemini-adk"
+   },
+   {
+    "url": "https://commonplacefacts.com/2019/07/31/just-how-many-spiders-do-we-swallow-in-our-sleep/",
+    "publisher": "commonplacefacts.com",
+    "title": "Just How Many Spiders Do We Swallow In Our Sleep? - Commonplace Fun Facts",
+    "date": "2019-07-31",
+    "date_source": "page",
+    "quote": "We all swallow eight spiders each year while we are sleeping.",
+    "match": 79.5,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2021-09-21",
+     "url": "https://web.archive.org/web/20210921023831/https://commonplacefacts.com/2019/07/31/just-how-many-spiders-do-we-swallow-in-our-sleep/"
+    },
+    "label": "changed",
+    "why": "It reverses the original meaning by stating the myth as a factual truth.",
+    "by": "gemini-adk"
+   },
+   {
+    "url": "https://www.reddit.com/r/todayilearned/comments/ey0haf/til_the_idea_we_eat_8_spiders_in_our_sleep_each/",
+    "publisher": "www.reddit.com",
+    "title": "TIL the idea we eat 8 spiders in our sleep each year being a myth created by Lisa Birgit Holst (anagram of this is a big troll) of PC Professional magazine as a show of myth spreading ease is itself a myth as neither the writer nor the issue in question ever existed : r/todayilearned",
+    "date": "2020-02-03",
+    "date_source": "page",
+    "quote": "And the myth of Lisa Birgit Holst spreading the myth of eating 8 spiders in our sleep each year was actually spread by sociologist Waldall Hort Townsley of Dartmouth College.",
+    "match": 68.9,
+    "via": "tinysearch",
+    "label": "changed",
+    "why": "It adds an entirely new claim about sociologists and fake origin stories not present in the original.",
+    "by": "gemini-adk"
+   },
+   {
+    "url": "https://sleep.org/sleep-questions/debunking-sleep-myths-people-swallow-spiders-sleep",
+    "publisher": "sleep.org",
+    "title": "How Many Spiders Do You Really Swallow in Your Sleep? | Sleep.org",
+    "date": "2021-12-16",
+    "date_source": "wayback",
+    "quote": "According to this common myth, people swallow eight spiders per year while sleeping.",
+    "match": 78.2,
+    "via": "wayback",
+    "archived": {
+     "date": "2021-12-16",
+     "url": "https://web.archive.org/web/20211216110149/https://www.sleep.org/sleep-questions/debunking-sleep-myths-people-swallow-spiders-sleep/"
+    },
+    "label": "matches",
+    "why": "It frames the eight spiders claim as a common myth, matching the original meaning.",
+    "by": "gemini-adk"
+   },
+   {
+    "url": "https://www.bbc.com/news/uk-england-beds-bucks-herts-66319172",
+    "publisher": "bbc.com",
+    "title": "Do people really swallow spiders in their sleep?",
+    "date": "2023-08-06",
+    "date_source": "page",
+    "quote": "Dr Matt Wilkinson, from Cambridge University's department of zoology, says: \"There's a myth that you swallow about eight spiders a year in your sleep.",
+    "match": 84.5,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2023-08-06",
+     "url": "https://web.archive.org/web/20230806003202/https://www.bbc.com/news/uk-england-beds-bucks-herts-66319172"
+    },
+    "label": "misquoted",
+    "why": "It directly quotes a speaker stating the myth as a fact, attributing words not found in the original.",
+    "by": "gemini-adk"
+   },
+   {
+    "url": "https://www.instagram.com/reel/DP5_M1nDaCn/?hl=en",
+    "publisher": "www.instagram.com",
+    "title": "Dr. Suril Vithalani on Instagram: \"You swallow 8 spiders a year in your sleep. 🕷️\n\nWait, wait - it's just a myth, misinformation that spread like wildfire.\n\n👉 Truth is spiders avoid humans, so relax - you’re not eating them at night.\n\nThe lesson? Not everything we read online is true.\n\n#Myths #Misinformation #CriticalThinking #DidYouKnow #Curiosity #KnowledgeSharing #StayInformed #Awareness #OnlineSafety #LearnEveryday #ScienceFacts\"",
+    "date": "2025-10-17",
+    "date_source": "page",
+    "quote": "You swallow 8 spiders a year in your sleep.",
+    "match": 80.3,
+    "via": "tinysearch",
+    "label": "changed",
+    "why": "It presents the myth as a flat fact rather than debunking it.",
+    "by": "gemini-adk"
+   },
+   {
+    "url": "https://www.bensonsforbeds.co.uk/sleep-hub/how-many-spiders-do-you-eat-in-your-sleep/",
+    "publisher": "bensonsforbeds.co.uk",
+    "title": "How Many Spiders Do You Eat in Your Sleep | Bensons for Beds",
+    "date": "2025-10-20",
+    "date_source": "page",
+    "quote": "It’s fair to say that most of us have heard that famous old wives tale at least once in our lives “Did you know you swallow eight spiders a year in your sleep?”",
+    "match": 91.3,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2026-05-15",
+     "url": "https://web.archive.org/web/20260515144153/https://www.bensonsforbeds.co.uk/sleep-hub/how-many-spiders-do-you-eat-in-your-sleep/"
+    },
+    "label": "changed",
+    "why": "It presents the myth as a direct quote of an old wives tale rather than debunking it.",
+    "by": "gemini-adk"
+   }
+  ],
+  "verdict": "no original source found",
+  "summary": "The earliest source explicitly states that the belief about swallowing eight spiders a year in one's sleep is a false fact and not true. Over time, various outlets and internet users repeated or adapted this myth without recognizing its debunked origin.",
+  "_provider": "gemini-adk"
+ },
+ {
+  "stage": "done"
+ }
+]

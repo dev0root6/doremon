@@ -10,6 +10,8 @@ TinyFish usage:
 import hashlib
 import json
 import os
+import queue
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlparse
@@ -21,6 +23,7 @@ load_dotenv()
 import llm  # noqa: E402
 import tf_client as tinyfish  # noqa: E402
 import verify  # noqa: E402
+from tracing import flush, observe, submit, trace_attrs, update_span  # noqa: E402
 import wayback  # noqa: E402
 
 CACHE = Path(__file__).parent / "cache"
@@ -100,7 +103,8 @@ def _wayback(kept: list[dict], dropped: list[dict], hits: dict, statement: dict,
     dead_urls = [d["url"] for d in dropped if d.get("reason", "").startswith("dead link") and d.get("url")]
     targets = [m["url"] for m in kept] + dead_urls
     with ThreadPoolExecutor(4) as ex:  # the archive throttles bigger bursts
-        caps = dict(zip(targets, ex.map(wayback.first_capture, targets)))
+        futs = [submit(ex, wayback.first_capture, u) for u in targets]  # submit() keeps the Langfuse trace context
+        caps = dict(zip(targets, [f.result() for f in futs]))
     snap_of = {c["snapshot"]: u for u, c in caps.items() if c}
     snaps = list(snap_of)
     pages = []
@@ -169,10 +173,11 @@ def _label_all(original: str, versions: list[str]) -> list[dict]:
 
 
 def _run(claim: str, research: bool):
+    """Generator of progress events (traced via _traced_run)."""
     pool = ThreadPoolExecutor(2)
     research_job = None
     if research:  # start the slow, paid deep research immediately; free steps run meanwhile
-        research_job = pool.submit(tinyfish.research_origin, claim)
+        research_job = submit(pool, tinyfish.research_origin, claim)
         yield {"stage": "trace", "status": "running", "detail": "TinyResearch started (background)"}
 
     yield {"stage": "split", "status": "running"}
@@ -217,6 +222,20 @@ def _run(claim: str, research: bool):
     yield {"stage": "done"}
 
 
+@observe(name="trace_claim", as_type="chain", capture_output=False)
+def _traced_run(claim: str, research: bool, emit) -> None:
+    """Runs the whole pipeline inside ONE Langfuse trace (single thread, so spans nest correctly)."""
+    update_span(input={"claim": claim, "research": research})
+    verdicts = []
+    with trace_attrs(trace_name="doremon: trace claim", tags=["doremon"]):
+        for ev in _run(claim, research):
+            if ev.get("stage") == "verdict":
+                verdicts.append({"statement": ev.get("text"), "verdict": ev.get("verdict"),
+                                 "origin": (ev.get("chain") or [{}])[0].get("url")})
+            emit(ev)
+    update_span(output=verdicts)
+
+
 def run(claim: str, fresh: bool = False, research: bool | None = None):
     if research is None:
         research = os.environ.get("TINYFISH_RESEARCH") == "1"
@@ -226,11 +245,24 @@ def run(claim: str, fresh: bool = False, research: bool | None = None):
         for ev in json.loads(path.read_text()):
             yield {**ev, "cached": True}
         return
+    q: queue.Queue = queue.Queue()
+
+    def worker():
+        try:
+            _traced_run(claim, research, q.put)
+        except Exception as e:
+            q.put({"stage": "error", "message": str(e)[:300]})
+        finally:
+            flush()
+            q.put(None)
+
+    threading.Thread(target=worker, daemon=True).start()
     events = []
-    for ev in _run(claim, research):
+    while (ev := q.get()) is not None:
         events.append(ev)
         yield ev
-    path.write_text(json.dumps(events, indent=1, ensure_ascii=False))
+    if not any(e.get("stage") == "error" for e in events):
+        path.write_text(json.dumps(events, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -8,6 +8,10 @@ Built in one hour at the *Reality Check* buildathon in Bangalore (NoClue × Tiny
 
 ---
 
+![Doremon verdict](demo/shot-verdict.png)
+
+Demo video (58 s): [demo/doremon-demo.mp4](demo/doremon-demo.mp4)
+
 ## Example
 
 Claim: `they brought us whole binders full of women`
@@ -46,6 +50,20 @@ claim ─▶ 1 Split ─▶ 2 Ledger ─▶ 3 Trace ─▶ 4 Verify ─▶ 5 Ver
 - **Rate limits:** each claim needs only 3 Gemini calls; Wayback lookups are throttled and fall back to the Availability API; TinyFetch timeouts are retried.
 - **Caching:** every run is cached in `cache/` and replays instantly for demos.
 
+### Observability (Langfuse)
+Set the Langfuse keys and every claim becomes one trace in [Langfuse](https://langfuse.com):
+
+```
+trace_claim (chain)
+├─ split / judge_hops / verdict (agent)
+│   └─ llm (generation): model, provider (gemini-adk or openrouter), input and output
+│       └─ ADK spans: invoke_agent, generate_content (captured automatically)
+├─ tinyfish.search / tinyfish.fetch / tinyfish.research (tool)
+└─ wayback.first_capture (tool)
+```
+
+A typical claim produces about 30 observations: 6 TinySearch calls, 2 to 4 TinyFetch batches, around 10 Wayback lookups and 3 Gemini calls. Worker threads carry the trace context, so spans from the Wayback pool and the background TinyResearch run nest under the same trace. Tracing is off when the keys are missing, and a Langfuse error never stops a run (`tracing.py`).
+
 ---
 
 ## Run it
@@ -79,7 +97,8 @@ cp .env.example .env    # add TINYFISH_API_KEY, GEMINI_API_KEY, OPENROUTER_API_K
 | `GEMINI_MODEL` | no | default `gemini-2.5-flash` |
 | `OPENROUTER_MODEL` | no | default `google/gemini-3.5-flash-lite` |
 | `TINYFISH_RESEARCH=1` | no | turn on deep trace by default |
-| `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` | no | trace model calls in Langfuse |
+| `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` | no | send a trace of every run to Langfuse |
+| `LANGFUSE_BASE_URL` | no | Langfuse region, e.g. `https://cloud.langfuse.com` (EU) or `https://us.cloud.langfuse.com` |
 
 ---
 
@@ -93,8 +112,10 @@ llm.py         pipeline-facing LLM steps with heuristic fallbacks
 tf_client.py   TinyFish SDK: search, fetch (with retry), research
 wayback.py     Wayback Machine first-capture lookup
 verify.py      quote matching, word coverage, dates, number drift
+tracing.py     Langfuse tracing (no-op without keys)
 static/        web UI
 cache/         cached runs for instant demo replay
+demo/          58-second product demo video and screenshots
 ```
 
 ## Limitations and next steps
@@ -103,4 +124,4 @@ cache/         cached runs for instant demo replay
 - The Gemini free tier allows 15 requests per minute; the OpenRouter fallback covers bursts.
 
 ## Credits
-Built at the Reality Check buildathon by **NoClue × TinyFish**. Powered by [TinyFish](https://tinyfish.ai), Google ADK and Gemini, and the Internet Archive's Wayback Machine.
+Built at the Reality Check buildathon by **NoClue × TinyFish**. Powered by [TinyFish](https://tinyfish.ai), Google ADK and Gemini, OpenRouter, Langfuse, and the Internet Archive's Wayback Machine.

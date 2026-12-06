@@ -1,6 +1,8 @@
 """TinyFish via the official Python SDK: search + fetch."""
 from tinyfish import TinyFish
 
+from tracing import observe
+
 _client: TinyFish | None = None
 
 
@@ -15,6 +17,7 @@ def _dump(x) -> dict:
     return x.model_dump() if hasattr(x, "model_dump") else dict(x)
 
 
+@observe(name="tinyfish.search", as_type="tool")
 def search(query: str, domain_type: str = "web") -> list[dict]:
     try:
         r = client().search.query(query, domain_type=None if domain_type == "web" else domain_type)
@@ -24,6 +27,7 @@ def search(query: str, domain_type: str = "web") -> list[dict]:
         return []
 
 
+@observe(name="tinyfish.research", as_type="tool", capture_output=False)
 def research_origin(claim: str) -> dict:
     """TinyResearch (paid): trace a claim to its earliest original source.
     Returns {research_run_id, status, report, citations, evidence:[{url,title,published_date,source_quality,claims}]}."""
@@ -60,6 +64,7 @@ def fetch(urls: list[str]) -> tuple[list[dict], list[dict]]:
     return results, errors
 
 
+@observe(name="tinyfish.fetch", as_type="tool", capture_output=False)
 def _fetch_once(urls: list[str]) -> tuple[list[dict], list[dict]]:
     if not urls:
         return [], []

@@ -39,7 +39,7 @@
   "dropped": [],
   "wayback": {
    "checked": 10,
-   "archived": 8,
+   "archived": 9,
    "recovered": 0,
    "backdated": 1
   }
@@ -131,7 +131,7 @@
      "url": "https://web.archive.org/web/20180329034902/https://whyy.org/articles/mitt-romney-and-his-binders-full-of-women/"
     },
     "label": "changed",
-    "why": "The pronoun was changed from 'they' to 'I', altering the meaning and actor.",
+    "why": "The pronoun changed from 'they' to 'I', materially altering the meaning.",
     "by": "gemini-adk"
    },
    {
@@ -152,14 +152,18 @@
     "by": "rule"
    },
    {
-    "url": "https://www.nbcnews.com/video/-binders-full-of-women-771833411631",
-    "publisher": "www.nbcnews.com",
-    "title": "'Binders Full of Women’",
-    "date": "2016-09-23",
+    "url": "https://inequalitybyinteriordesign.wordpress.com/2012/10/26/amazon-product-reviews-as-political-protest-and-civic-participation/",
+    "publisher": "inequalitybyinteriordesign.wordpress.com",
+    "title": "Binders Full of Women?–Amazon Product Reviews as Political Protest",
+    "date": "2012-10-26",
     "date_source": "page",
-    "quote": "'Binders Full of Women’",
-    "match": 76.4,
+    "quote": "And in the first debate, Romney’s comments regarding equal pay for women included the poorly worded phrase, “I went to a number of women’s groups and said, ‘Can you help us find folks?’ and they brought us whole binders full of women.”  While his story about the event he was mentioning has been challenged, others rightly asked what saying “binders full of women” might have done to Romney’s chances of winning the election.",
+    "match": 100.0,
     "via": "tinysearch",
+    "archived": {
+     "date": "2012-10-30",
+     "url": "https://web.archive.org/web/20121030180545/http://inequalitybyinteriordesign.wordpress.com:80/2012/10/26/amazon-product-reviews-as-political-protest-and-civic-participation/"
+    },
     "label": "matches",
     "why": "identical wording",
     "by": "rule"
@@ -234,7 +238,7 @@
    }
   ],
   "verdict": "matches",
-  "summary": "The earliest source explicitly states 'And they brought us whole binders full of women.' The claim mirrors this original phrasing precisely without any drift.",
+  "summary": "The earliest source documents the statement about women's groups bringing binders full of women. The claim repeats this phrasing directly without any substantive alteration.",
   "_provider": "gemini-adk"
  },
  {

@@ -312,6 +312,7 @@ function trace() {
   panel("Tracing<br>…", "Searching the web");
   const research = $("#research").checked;
   const qs = new URLSearchParams({ claim, fresh: $("#fresh").checked, research });
+  if (new URLSearchParams(location.search).has("demo")) qs.set("demo", "true");
   es = new EventSource("/api/check?" + qs);
   const dropped = {}, rsch = {};
   es.onmessage = msg => {
@@ -354,7 +355,7 @@ function trace() {
 }
 $("#go").onclick = trace;
 const pre = new URLSearchParams(location.search).get("claim");  // shareable demo links: /?claim=...
-if (pre) { $("#claim").value = pre; trace(); }
+if (pre && !new URLSearchParams(location.search).has("demo")) { $("#claim").value = pre; trace(); }
 $("#claim").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); trace(); } });
 </script>
 </body>

@@ -5,6 +5,8 @@ import os
 import re
 
 import httpx
+
+from tracing import observe, update_generation
 import uuid
 
 from google.adk.agents import LlmAgent
@@ -131,6 +133,7 @@ def _openrouter(agent: LlmAgent, text: str) -> dict | None:
     return agent.output_schema.model_validate_json(content).model_dump()
 
 
+@observe(name="llm", as_type="generation", capture_input=False, capture_output=False)
 def run_json(agent: LlmAgent, text: str) -> dict | None:
     """Google ADK (Gemini) first; on any failure (429 quota, outage, bad JSON) fall back to OpenRouter.
     Result dict carries `_provider` = "gemini-adk" | "openrouter". Safe inside worker threads."""
@@ -138,13 +141,17 @@ def run_json(agent: LlmAgent, text: str) -> dict | None:
         try:
             d = asyncio.run(_run_async(agent, text))
             if d is not None:
+                update_generation(name=agent.name, model=MODEL, input=text, output=d, metadata={"provider": "gemini-adk"})
                 return {**d, "_provider": "gemini-adk"}
         except Exception as e:
             print(f"adk {agent.name} failed, falling back to OpenRouter:", str(e)[:160])
     try:
         d = _openrouter(agent, text)
         if d is not None:
+            update_generation(name=agent.name, model=OPENROUTER_MODELS[0], input=text, output=d,
+                              metadata={"provider": "openrouter", "fallback": True})
             return {**d, "_provider": "openrouter"}
     except Exception as e:
         print(f"openrouter {agent.name} failed:", str(e)[:200])
+    update_generation(name=agent.name, input=text, level="ERROR", status_message="all providers failed")
     return None
