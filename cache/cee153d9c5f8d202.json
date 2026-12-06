@@ -1,0 +1,243 @@
+[
+ {
+  "stage": "split",
+  "status": "running"
+ },
+ {
+  "stage": "split",
+  "status": "done",
+  "statements": [
+   {
+    "text": "they brought us whole binders full of women",
+    "query": "they brought us whole binders full of women"
+   }
+  ]
+ },
+ {
+  "stage": "ledger",
+  "status": "running",
+  "statement": 0,
+  "query": "they brought us whole binders full of women"
+ },
+ {
+  "stage": "ledger",
+  "status": "done",
+  "statement": 0,
+  "found": 10
+ },
+ {
+  "stage": "verify",
+  "status": "running",
+  "statement": 0,
+  "detail": "Wayback Machine: checking archived copies"
+ },
+ {
+  "stage": "verify",
+  "status": "done",
+  "statement": 0,
+  "kept": 10,
+  "dropped": [],
+  "wayback": {
+   "checked": 10,
+   "archived": 8,
+   "recovered": 0,
+   "backdated": 1
+  }
+ },
+ {
+  "stage": "trace",
+  "status": "done",
+  "statement": 0,
+  "origin": {
+   "url": "https://www.npr.org/2012/10/17/163109387/binders-of-women-becomes-viral-sensation",
+   "publisher": "npr.org",
+   "title": "'Binders Of Women' Becomes Viral Sensation",
+   "date": "2012-10-17",
+   "date_source": "page",
+   "quote": "And they brought us whole binders full of women.",
+   "match": 96.7,
+   "via": "tinysearch",
+   "archived": {
+    "date": "2012-10-18",
+    "url": "https://web.archive.org/web/20121018171227/http://www.npr.org/2012/10/17/163109387/binders-of-women-becomes-viral-sensation"
+   }
+  }
+ },
+ {
+  "stage": "verdict",
+  "status": "done",
+  "statement": 0,
+  "text": "they brought us whole binders full of women",
+  "chain": [
+   {
+    "url": "https://www.npr.org/2012/10/17/163109387/binders-of-women-becomes-viral-sensation",
+    "publisher": "npr.org",
+    "title": "'Binders Of Women' Becomes Viral Sensation",
+    "date": "2012-10-17",
+    "date_source": "page",
+    "quote": "And they brought us whole binders full of women.",
+    "match": 96.7,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2012-10-18",
+     "url": "https://web.archive.org/web/20121018171227/http://www.npr.org/2012/10/17/163109387/binders-of-women-becomes-viral-sensation"
+    },
+    "label": "origin",
+    "why": "earliest verified source",
+    "by": "rule",
+    "claim_label": "matches"
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Binders_full_of_women",
+    "publisher": "en.wikipedia.org",
+    "title": "Binders full of women - Wikipedia",
+    "date": "2012-10-17",
+    "date_source": "page",
+    "quote": "[...] I went to a number of women's groups and said, \"Can you help us find folks?\" And they brought us whole binders full of women.[2]",
+    "match": 95.5,
+    "via": "tinysearch",
+    "label": "matches",
+    "why": "identical wording",
+    "by": "rule"
+   },
+   {
+    "url": "https://www.theatlantic.com/politics/archive/2012/10/binders-full-of-women-a-meme-that-means-something/263740/",
+    "publisher": "theatlantic.com",
+    "title": "Binders Full of Women: A Meme That Means Something",
+    "date": "2012-10-17",
+    "date_source": "page",
+    "quote": "\"I went to a number of women's groups and said, 'Can you help us find folks,' and they brought us whole binders full of women.\"",
+    "match": 95.5,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2012-10-17",
+     "url": "https://web.archive.org/web/20121017201107/http://www.theatlantic.com/politics/archive/2012/10/binders-full-of-women-a-meme-that-means-something/263740/"
+    },
+    "label": "matches",
+    "why": "identical wording",
+    "by": "rule"
+   },
+   {
+    "url": "https://whyy.org/articles/mitt-romney-and-his-binders-full-of-women/",
+    "publisher": "whyy.org",
+    "title": "Mitt Romney and his binders full of women - WHYY",
+    "date": "2012-10-18",
+    "date_source": "page",
+    "quote": "And I brought us whole binders full of – of women.",
+    "match": 87.3,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2018-03-29",
+     "url": "https://web.archive.org/web/20180329034902/https://whyy.org/articles/mitt-romney-and-his-binders-full-of-women/"
+    },
+    "label": "changed",
+    "why": "The pronoun was changed from 'they' to 'I', altering the meaning and actor.",
+    "by": "gemini-adk"
+   },
+   {
+    "url": "https://www.cbsnews.com/news/fact-checking-romneys-binders-full-of-women-claim/",
+    "publisher": "cbsnews.com",
+    "title": "Fact-checking Romney's \"binders full of women\" claim",
+    "date": "2012-10-18",
+    "date_source": "page",
+    "quote": "I went to a number of women's groups and said, 'Can you help us find folks,' and they brought us whole binders full of women.",
+    "match": 95.5,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2017-06-27",
+     "url": "https://web.archive.org/web/20170627172018/http://www.cbsnews.com/news/fact-checking-romneys-binders-full-of-women-claim/"
+    },
+    "label": "matches",
+    "why": "identical wording",
+    "by": "rule"
+   },
+   {
+    "url": "https://www.nbcnews.com/video/-binders-full-of-women-771833411631",
+    "publisher": "www.nbcnews.com",
+    "title": "'Binders Full of Women’",
+    "date": "2016-09-23",
+    "date_source": "page",
+    "quote": "'Binders Full of Women’",
+    "match": 76.4,
+    "via": "tinysearch",
+    "label": "matches",
+    "why": "identical wording",
+    "by": "rule"
+   },
+   {
+    "url": "https://www.bostonglobe.com/metro/2017/04/10/romney-binders-still-full-women-are-unearthed/NTdYraj1yQ53uVklgnHZtL/story.html",
+    "publisher": "bostonglobe.com",
+    "title": "Remember Mitt Romney’s ‘binders full of women?’ They’re real. And we got them. - The Boston Globe",
+    "date": "2017-04-11",
+    "date_source": "page",
+    "quote": "He continued, telling the audience about his efforts as he prepared to take office as governor: “I went to a number of women’s groups and said, ‘Can you help us find folks?’ and they brought us whole binders full of women.”",
+    "match": 95.5,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2017-04-11",
+     "url": "https://web.archive.org/web/20170411015943/https://www.bostonglobe.com/metro/2017/04/10/romney-binders-still-full-women-are-unearthed/NTdYraj1yQ53uVklgnHZtL/story.html"
+    },
+    "label": "matches",
+    "why": "identical wording",
+    "by": "rule"
+   },
+   {
+    "url": "https://www.vice.com/en/article/mitt-romneys-binders-full-of-women-have-been-unearthed/",
+    "publisher": "vice.com",
+    "title": "Mitt Romney's 'Binders Full of Women' Have Been Unearthed",
+    "date": "2017-04-11",
+    "date_source": "page",
+    "quote": "“I went to a number of women’s groups and said: ‘Can you help us find folks?’ And they brought us whole binders full of women.”",
+    "match": 95.5,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2025-10-13",
+     "url": "https://web.archive.org/web/20251013184345/https://www.vice.com/en/article/mitt-romneys-binders-full-of-women-have-been-unearthed/"
+    },
+    "label": "matches",
+    "why": "identical wording",
+    "by": "rule"
+   },
+   {
+    "url": "https://www.npr.org/2017/04/12/523631697/the-boston-globe-obtains-mitt-romneys-binders-full-of-women",
+    "publisher": "npr.org",
+    "title": "'The Boston Globe' Obtains Mitt Romney's 'Binders Full Of Women'",
+    "date": "2017-04-12",
+    "date_source": "page",
+    "quote": "And they brought us whole binders full of women.",
+    "match": 96.7,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2017-04-13",
+     "url": "https://web.archive.org/web/20170413083329/http://www.npr.org/2017/04/12/523631697/the-boston-globe-obtains-mitt-romneys-binders-full-of-women"
+    },
+    "label": "matches",
+    "why": "identical wording",
+    "by": "rule"
+   },
+   {
+    "url": "https://abcnews.com/blogs/politics/2012/10/internet-takes-off-with-mitt-romneys-binders-full-of-women",
+    "publisher": "abcnews.com",
+    "title": "Internet Takes Off With Mitt Romney's 'Binders Full of Women'",
+    "date": "2026-09-26",
+    "date_source": "wayback",
+    "quote": "\"I went to a number of women's groups and said, 'Can you help us find folks,' and they brought us whole binders full of women.\"",
+    "match": 95.5,
+    "via": "tinysearch",
+    "archived": {
+     "date": "2026-09-26",
+     "url": "https://web.archive.org/web/20260926204215/https://abcnews.com/blogs/politics/2012/10/internet-takes-off-with-mitt-romneys-binders-full-of-women/"
+    },
+    "label": "matches",
+    "why": "identical wording",
+    "by": "rule"
+   }
+  ],
+  "verdict": "matches",
+  "summary": "The earliest source explicitly states 'And they brought us whole binders full of women.' The claim mirrors this original phrasing precisely without any drift.",
+  "_provider": "gemini-adk"
+ },
+ {
+  "stage": "done"
+ }
+]

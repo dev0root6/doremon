@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+httpx
+rapidfuzz
+python-dotenv
+google-genai
+google-adk
+tinyfish
+langfuse
